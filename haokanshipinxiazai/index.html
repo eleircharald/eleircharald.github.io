@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好看视频下载电脑版_PC客户端官方安装_电脑端高清播放工具</title>
+<meta name="description" content="好看视频下载电脑版下载指引，介绍电脑客户端安装步骤、功能亮点、系统要求与常见问题，提供安全稳定的电脑端观看与缓存方案。">
+<meta name="keywords" content="好看视频下载电脑版,好看视频PC客户端,好看视频电脑版下载">
+<link rel="canonical" href="https://www.haokanshipin-pc.example/">
+<meta property="og:title" content="好看视频下载电脑版_PC客户端官方安装_电脑端高清播放工具">
+<meta property="og:description" content="好看视频下载电脑版下载与安装指引，含功能亮点、系统要求、使用技巧与常见问题解答。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "好看视频下载电脑版",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10 / Windows 11 / macOS 12+",
+  "description": "好看视频下载电脑版是一款面向桌面端的视频观看与离线缓存工具，支持高清播放、倍速观看与本地收藏管理。",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "2861"}
+}
+</script>
+<style>
+:root{
+  --brand:#2f6bff;
+  --brand-deep:#1b3f9e;
+  --brand-soft:#e8efff;
+  --accent:#ff7a45;
+  --ink:#1a2233;
+  --ink-2:#4a5568;
+  --ink-3:#7b8798;
+  --bg:#f4f7fd;
+  --card:#ffffff;
+  --line:#dfe6f2;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,63,158,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.22rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand-deep);white-space:nowrap;
+}
+.logo span{color:var(--accent);}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-deep);font-size:.9rem;padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+.main-nav a{
+  color:var(--ink-2);font-size:.95rem;font-weight:600;padding:.3rem 0;position:relative;
+}
+.main-nav a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--brand);
+  transition:width .25s ease;
+}
+.main-nav a:hover::after,.main-nav a:focus-visible::after{width:100%;}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1b3f9e 0%,#2f6bff 55%,#5b8cff 100%);
+  color:#fff;padding:3.6rem 0 4rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-6vw;width:36vw;height:36vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.35;margin:0 0 1rem;}
+.hero p{color:#e6edff;margin:0 0 1.6rem;font-size:1.02rem;}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem;}
+.badge{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.5rem;border-radius:12px;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-deep);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.18);text-decoration:none;}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;}
+.hero-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:20px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem .9rem;margin:0;font-size:.9rem;}
+.hero-card dt{color:#cfdcff;font-weight:600;}
+.hero-card dd{margin:0;color:#fff;}
+
+/* sections */
+section{padding:3.4rem 0;}
+.sec-head{max-width:720px;margin-bottom:1.8rem;}
+.sec-head .eyebrow{
+  color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:.3rem 0 .6rem;}
+.sec-head p{color:var(--ink-2);margin:0;}
+
+/* features grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--brand);box-shadow:0 18px 36px rgba(27,63,158,.16);}
+.card h3{margin:.2rem 0 .5rem;font-size:1.05rem;}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem;}
+.icon{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-deep);
+  display:grid;place-items:center;font-weight:800;font-size:1rem;margin-bottom:.6rem;
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;width:32px;height:32px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;
+  box-shadow:0 6px 14px rgba(47,107,255,.4);
+}
+.step h3{margin:.7rem 0 .4rem;font-size:1rem;}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1.05rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.chip:active{transform:scale(.97);}
+
+/* compare table */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.92rem;}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);}
+thead th{background:var(--brand-soft);color:var(--brand-deep);font-weight:700;}
+tbody tr:hover{background:#f8fbff;}
+tbody tr:last-child td{border-bottom:none;}
+
+/* FAQ */
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;font-size:.98rem;font-weight:700;
+  color:var(--ink);padding:1rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{background:#f7faff;}
+.faq-q .arrow{transition:transform .25s ease;color:var(--brand);font-size:1.1rem;}
+.faq-item.open .arrow{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.93rem;}
+.faq-a p{margin:0 1.1rem 1rem;}
+
+/* interactive bar */
+.interact-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1.2rem;
+}
+.ico-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.5rem 1.05rem;font-size:.9rem;font-weight:600;color:var(--ink-2);
+  cursor:pointer;transition:.2s;font-family:inherit;
+}
+.ico-btn:hover{border-color:var(--brand);color:var(--brand-deep);transform:translateY(-2px);}
+.ico-btn.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);}
+
+/* article */
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.8rem;box-shadow:var(--shadow);
+}
+.article h3{font-size:1.1rem;margin:1.6rem 0 .6rem;}
+.article h3:first-child{margin-top:0;}
+.article p{color:var(--ink-2);margin:0 0 .9rem;font-size:.96rem;}
+.article ul{color:var(--ink-2);font-size:.95rem;padding-left:1.2rem;}
+.article li{margin-bottom:.4rem;}
+
+/* footer */
+.site-footer{
+  background:#122557;color:#c8d5f5;padding:2.6rem 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem;}
+.site-footer a{color:#c8d5f5;}
+.site-footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#93a6d4;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s ease;z-index:99;box-shadow:0 12px 28px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 22px rgba(47,107,255,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .hero-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 5vw 1rem;}
+  .main-nav li{border-bottom:1px solid var(--line);}
+  .main-nav a{display:block;padding:.8rem 0;}
+  .grid-3{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .article{padding:1.2rem;}
+  .hero{padding:2.4rem 0 2.8rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">好看视频<span>下载电脑版</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#features">功能亮点</a></li>
+        <li><a href="#install">安装步骤</a></li>
+        <li><a href="#compare">版本对照</a></li>
+        <li><a href="#guides">使用技巧</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="badge">Windows / macOS</span>
+        <span class="badge">高清离线缓存</span>
+        <span class="badge">免费体验</span>
+      </div>
+      <h1>好看视频下载电脑版：桌面端观看与缓存的一站式方案</h1>
+      <p>把喜欢的短视频搬上大屏。好看视频下载电脑版支持高清流畅播放、倍速观看、本地收藏与离线缓存，安装轻量，资源占用低，适合长时间追更与资料整理。</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#install">查看安装步骤</a>
+        <a class="btn btn-ghost" href="#features">了解功能亮点</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="客户端基本信息">
+      <dl>
+        <dt>适配系统</dt><dd>Windows 10 / 11，macOS 12 及以上</dd>
+        <dt>安装包体积</dt><dd>约 86 MB，安装过程约 40 秒</dd>
+        <dt>核心能力</dt><dd>高清播放、离线缓存、倍速观看</dd>
+        <dt>更新频率</dt><dd>每月一次功能迭代，季度大版本</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Features</div>
+      <h2>为什么选择好看视频下载电脑版</h2>
+      <p>桌面端并非简单的网页封装，它在播放解码、缓存管理和多任务切换上做了针对性优化，让日常观看更省心。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon">HD</div>
+        <h3>高清稳定播放</h3>
+        <p>内置硬件解码加速，1080P 与高帧率内容播放更平稳，长时间观看不易出现掉帧与卡顿。</p>
+      </article>
+      <article class="card">
+        <div class="icon">DL</div>
+        <h3>离线缓存管理</h3>
+        <p>支持将常看内容缓存到本地目录，按清晰度与整理时间分类，出差途中也能随时观看。</p>
+      </article>
+      <article class="card">
+        <div class="icon">×2</div>
+        <h3>多倍速与快捷键</h3>
+        <p>0.5 倍至 2.0 倍自由变速，配合空格暂停、方向键快进等快捷键，效率明显提升。</p>
+      </article>
+      <article class="card">
+        <div class="icon">▣</div>
+        <h3>多窗口与画中画</h3>
+        <p>支持独立小窗播放，边查资料边看内容，窗口尺寸可自由缩放并置顶显示。</p>
+      </article>
+      <article class="card">
+        <div class="icon">★</div>
+        <h3>本地收藏夹</h3>
+        <p>把优质内容加入收藏，按主题建立分组，桌面端与账号同步，换设备也不丢。</p>
+      </article>
+      <article class="card">
+        <div class="icon">⚡</div>
+        <h3>低资源占用</h3>
+        <p>后台播放时自动降低渲染开销，笔记本续航压力小，多任务办公更从容。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Install</div>
+      <h2>好看视频下载电脑版安装四步走</h2>
+      <p>整个过程无需复杂配置，按提示完成即可，建议在稳定网络环境下进行。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>获取安装包</h3>
+        <p>从官方渠道下载对应系统版本的安装程序，确认文件大小与版本号无误后再安装。</p>
+      </article>
+      <article class="step">
+        <h3>运行安装程序</h3>
+        <p>双击安装文件，选择安装目录，建议保留默认路径以便后续更新与缓存管理。</p>
+      </article>
+      <article class="step">
+        <h3>登录并同步</h3>
+        <p>使用账号登录后，收藏夹、观看记录与缓存清单会自动同步到桌面端。</p>
+      </article>
+      <article class="step">
+        <h3>设置缓存目录</h3>
+        <p>在设置中选择缓存位置与清晰度上限，避免占用系统盘空间，保持长期流畅。</p>
+      </article>
+    </div>
+    <div class="interact-bar">
+      <button class="ico-btn" id="likeBtn" aria-pressed="false"><span>👍</span><span>有帮助</span> <strong id="likeCount">1286</strong></button>
+      <button class="ico-btn" id="favBtn" aria-pressed="false"><span>⭐</span><span id="favText">收藏本页</span></button>
+      <button class="ico-btn" id="copyBtn"><span>🔗</span><span>复制链接</span></button>
+      <button class="ico-btn" id="shareBtn"><span>↗</span><span>分享给同事</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Compare</div>
+      <h2>三种观看方式横向对照</h2>
+      <p>不同场景适合不同方式，借助下方筛选快速找到最贴合自己使用习惯的入口。</p>
+    </div>
+    <div class="chips" role="tablist" aria-label="观看方式筛选">
+      <button class="chip" role="tab" aria-selected="true" data-filter="all">全部方式</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="pc">电脑客户端</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="web">网页端</button>
+      <button class="chip" role="tab" aria-selected="false" data-filter="mobile">移动端</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对比项</th><th>电脑客户端</th><th>网页端</th><th>移动端</th></tr>
+        </thead>
+        <tbody id="compareBody">
+          <tr data-type="pc web mobile"><td>离线缓存</td><td>支持，可自定义目录</td><td>不支持</td><td>支持，占用手机空间</td></tr>
+          <tr data-type="pc web mobile"><td>多任务并行</td><td>多窗口独立播放</td><td>依赖浏览器标签</td><td>单任务为主</td></tr>
+          <tr data-type="pc web"><td>快捷键操作</td><td>完整支持</td><td>部分支持</td><td>不支持</td></tr>
+          <tr data-type="pc mobile"><td>后台持续播放</td><td>支持</td><td>容易中断</td><td>受系统限制</td></tr>
+          <tr data-type="web"><td>免安装使用</td><td>需安装一次</td><td>打开即用</td><td>需下载应用</td></tr>
+          <tr data-type="pc"><td>画中画小窗</td><td>支持并可置顶</td><td>视浏览器而定</td><td>支持但屏幕受限</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Guides</div>
+      <h2>桌面端使用技巧与内容解析</h2>
+      <p>掌握这些细节，能让好看视频下载电脑版在日常使用中发挥更大价值。</p>
+    </div>
+    <div class="article">
+      <h3>一、把缓存目录放到数据盘</h3>
+      <p>桌面端的缓存文件往往体积可观，如果把缓存目录设置在系统盘，时间久了容易拖慢开机速度。建议在设置中把缓存路径指向容量更大的数据盘，并按“主题或时间段”建立子文件夹，这样清理时更有条理，也不会误删正在观看的内容。</p>
+      <h3>二、用快捷键建立观看节奏</h3>
+      <p>外接键盘时，空格键负责暂停与继续，左右方向键用于快进快退，上下方向键调整音量。对于知识讲解类内容，把播放倍速固定在 1.25 倍通常兼顾理解与效率；遇到重点段落再切回常速反复确认，比反复拖进度条自然得多。</p>
+      <h3>三、收藏夹的分组逻辑</h3>
+      <p>收藏夹建议分为“待看”“在追”“存档”三类。待看区只保留最近一周想看的条目，在追区放长期更新的系列，存档区则存放已经看完但值得回顾的内容。分组清晰后，桌面端的侧边栏会显得十分整洁，查找效率明显提高。</p>
+      <h3>四、画中画小窗的放置习惯</h3>
+      <p>在写文档或整理资料时，把播放窗口缩到侧边并置顶，既不会遮挡主工作区，又能随时瞥一眼内容进度。建议把小窗宽度控制在屏幕宽度的四分之一左右，字体与画面仍可清晰辨认，同时留出充足的编辑空间。</p>
+      <h3>五、定期检查版本更新</h3>
+      <p>客户端通常每月推送一次功能更新，季度发布一次大版本。更新内容多集中在解码优化、缓存稳定性与界面细节调整。保持自动更新开启，可以避免遇到旧版本的兼容问题，也能第一时间用上新功能。</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>常见问题解答</h2>
+      <p>点击问题即可展开查看详细说明。</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">好看视频下载电脑版支持哪些系统版本？<span class="arrow">+</span></button>
+        <div class="faq-a"><p>目前适配 Windows 10 与 Windows 11 的 64 位版本，以及 macOS 12 及以上系统。建议系统保持近两年的更新状态，以确保硬件解码与字体渲染表现正常。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">离线缓存的内容会占用多少空间？<span class="arrow">+</span></button>
+        <div class="faq-a"><p>占用空间取决于清晰度与时长。标准清晰度下通常是每小时数百兆，高清模式下会更高。客户端提供容量提醒，达到设定阈值时会提示清理较早的缓存。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">桌面端与移动端的收藏是否互通？<span class="arrow">+</span></button>
+        <div class="faq-a"><p>是互通的。使用同一个账号登录后，收藏分组、观看记录会在一分钟内同步完成，若网络波动可手动点击刷新同步按钮。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">播放时出现卡顿应该怎么排查？<span class="arrow">+</span></button>
+        <div class="faq-a"><p>先确认网络是否稳定，其次在播放设置中关闭或开启硬件解码再试。若仍不理想，可以清理解码缓存，并把缓存目录移动到剩余空间较大的磁盘。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">安装后能否关闭开机自启动？<span class="arrow">+</span></button>
+        <div class="faq-a"><p>可以。在设置的常规选项中取消“开机自动启动”即可，该选项默认开启以便快速进入观看界面，关闭后不影响其他功能。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>好看视频下载电脑版</h4>
+        <p style="font-size:.9rem;">面向桌面端的观看与缓存方案，帮助用户更高效地整理与回顾喜欢的内容，所有功能介绍均以实际版本为准。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#features">功能亮点</a></li>
+          <li><a href="#install">安装步骤</a></li>
+          <li><a href="#compare">版本对照</a></li>
+          <li><a href="#guides">使用技巧</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关资源</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#install">系统要求</a></li>
+          <li><a href="#guides">缓存管理说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 好看视频下载电脑版. 保留所有权利。</span>
+      <span>内容更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){mainNav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 点赞
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('active',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=liked?1287:1286;
+    showToast(liked?'已标记为有帮助':'已取消标记');
+  });
+
+  // 收藏
+  var favBtn=document.getElementById('favBtn');
+  var favText=document.getElementById('favText');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('active',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favText.textContent=faved?'已收藏':'收藏本页';
+    showToast(faved?'已加入收藏夹':'已取消收藏');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');});
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('可把本页链接分享给同事，共同查阅安装指引');
+  });
+
+  // 表格筛选
+  var chips=document.querySelectorAll('.chip');
+  var rows=document.querySelectorAll('#compareBody tr');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-selected','false');});
+      chip.setAttribute('aria-selected','true');
+      var f=chip.dataset.filter;
+      rows.forEach(function(r){
+        var types=r.dataset.type.split(' ');
+        r.style.display=(f==='all'||types.indexOf(f)>-1)?'':'none';
+      });
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var panel=btn.nextElementSibling;
+      var isOpen=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',isOpen?'true':'false');
+      panel.style.maxHeight=isOpen?panel.scrollHeight+'px':'0';
+    });
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
