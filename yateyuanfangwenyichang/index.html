@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yateyuan访问异常_排障指南_域名解析与连接修复</title>
+<meta name="description" content="yateyuan访问异常处理专题：从域名解析、证书校验到网络链路逐步排查，提供诊断工具建议、现场记录方法与常见误判解析。">
+<meta name="keywords" content="yateyuan访问异常,yateyuan 打不开,域名解析失败,SSL证书校验,网络访问排查">
+<meta name="theme-color" content="#0F3D5C">
+<link rel="canonical" href="https://www.yateyuan-access.example/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3D5C'/%3E%3Cpath d='M18 44 32 18l14 26' stroke='%234FB3D9' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='44' r='4' fill='%23F2A33C'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --primary:#0F3D5C;
+    --primary-2:#1B5C82;
+    --accent:#F2A33C;
+    --accent-2:#4FB3D9;
+    --ink:#12303F;
+    --ink-2:#3D5A67;
+    --muted:#6B8593;
+    --line:#D3E2EA;
+    --bg:#F4F8FA;
+    --card:#FFFFFF;
+    --soft:#E8F2F7;
+    --ok:#1F8A6D;
+    --warn:#C4702A;
+    --bad:#B23B3B;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(15,61,92,.10);
+    --shadow-lg:0 14px 40px rgba(15,61,92,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:76px;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--primary-2);text-decoration:none;}
+  a:hover{color:var(--accent);}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+    outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px;
+  }
+  .wrap{width:min(1180px,92%);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.7rem 1rem;z-index:99;}
+  .skip:focus{left:8px;top:8px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.3px;font-size:1.15rem;color:var(--primary);}
+  .brand .mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(150deg,var(--primary),var(--primary-2));
+    display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:900;
+    box-shadow:0 4px 12px rgba(15,61,92,.28);
+  }
+  .brand small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:1.6px;}
+  nav.main ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap;}
+  nav.main a{
+    display:block;padding:.5rem .78rem;border-radius:9px;font-size:.92rem;font-weight:600;color:var(--ink-2);
+    transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--soft);color:var(--primary);}
+  nav.main a[aria-current="true"]{background:var(--primary);color:#fff;}
+  .nav-toggle{
+    display:none;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:.5rem .7rem;font-size:1.05rem;color:var(--primary);cursor:pointer;
+  }
+  .hdr-cta{
+    border:0;background:var(--accent);color:#2A1B04;font-weight:800;font-size:.88rem;
+    padding:.6rem 1rem;border-radius:10px;cursor:pointer;white-space:nowrap;
+    transition:transform .18s,box-shadow .18s,background .18s;
+  }
+  .hdr-cta:hover{background:#FFB95A;transform:translateY(-1px);box-shadow:0 8px 18px rgba(242,163,60,.35);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#EAF4F9;
+    background:
+      radial-gradient(900px 420px at 88% 8%,rgba(79,179,217,.32),transparent 62%),
+      radial-gradient(700px 400px at 6% 92%,rgba(242,163,60,.20),transparent 60%),
+      linear-gradient(135deg,#0B2C43 0%,#0F3D5C 48%,#17556F 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;opacity:.5;
+  }
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;padding:3.6rem 0 3.4rem;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:1.4px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:.32rem .8rem;border-radius:999px;color:#CFEAF6;text-transform:uppercase;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;}
+  h1{font-size:clamp(1.75rem,3.6vw,2.85rem);line-height:1.25;margin:1rem 0 .9rem;letter-spacing:.5px;}
+  h1 em{font-style:normal;color:#FFC978;}
+  .hero p.lead{color:#C6DFEC;font-size:1.02rem;max-width:36em;margin:0 0 1.5rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;padding:.75rem 1.25rem;
+    font-weight:700;font-size:.94rem;cursor:pointer;border:1px solid transparent;transition:all .2s;
+  }
+  .btn-primary{background:var(--accent);color:#2A1B04;}
+  .btn-primary:hover{background:#FFB95A;transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,163,60,.3);}
+  .btn-ghost{background:rgba(255,255,255,.09);color:#EAF4F9;border-color:rgba(255,255,255,.28);}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);}
+  .hero-figure{
+    border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);
+    box-shadow:var(--shadow-lg);position:relative;
+  }
+  .hero-figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+  .hero-figure figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:.8rem 1rem;font-size:.8rem;
+    background:linear-gradient(transparent,rgba(6,25,38,.86));color:#D6EBF5;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.7rem;}
+  .stat{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    border-radius:12px;padding:.55rem .9rem;min-width:112px;
+  }
+  .stat b{display:block;font-size:1.18rem;color:#FFC978;line-height:1.3;}
+  .stat span{font-size:.76rem;color:#B7D3E1;letter-spacing:.4px;}
+
+  /* ---------- Sections ---------- */
+  section{padding:3.2rem 0;}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec-head{max-width:60ch;margin-bottom:2rem;}
+  .sec-tag{
+    display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:1.4px;color:var(--primary-2);
+    background:var(--soft);padding:.22rem .68rem;border-radius:999px;margin-bottom:.7rem;
+  }
+  h2{font-size:clamp(1.32rem,2.4vw,1.78rem);margin:.1rem 0 .6rem;line-height:1.35;color:var(--primary);}
+  h3{font-size:1.06rem;margin:0 0 .5rem;color:var(--ink);}
+  .sec-head p{color:var(--ink-2);margin:0;font-size:.98rem;}
+  p{margin:0 0 .9rem;}
+
+  /* ---------- Filter ---------- */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.85rem 1rem;box-shadow:var(--shadow);margin-bottom:1.5rem;
+  }
+  .search-wrap{position:relative;flex:1 1 240px;min-width:180px;}
+  .search-wrap input{
+    width:100%;padding:.66rem .9rem .66rem 2.3rem;border:1px solid var(--line);border-radius:10px;
+    font-size:.92rem;color:var(--ink);background:#FBFDFE;transition:border-color .2s,box-shadow .2s;
+  }
+  .search-wrap input:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(79,179,217,.2);outline:none;}
+  .search-wrap::before{
+    content:"⌕";position:absolute;left:.8rem;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:1.05rem;pointer-events:none;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font-size:.84rem;font-weight:700;padding:.42rem .86rem;border-radius:999px;cursor:pointer;
+    transition:all .18s;
+  }
+  .chip:hover{border-color:var(--accent-2);color:var(--primary);background:var(--soft);}
+  .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .filter-result{font-size:.86rem;color:var(--muted);margin:0 0 1rem;}
+  .filter-result b{color:var(--primary);}
+
+  /* ---------- Card grid ---------- */
+  .grid{display:grid;gap:1.2rem;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.25rem 1.3rem;position:relative;overflow:hidden;
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+    display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    transition:width .3s ease;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#BFDCE9;}
+  .card:hover::before,.card:focus-within::before{width:100%;}
+  .card .tagline{
+    font-size:.74rem;font-weight:800;letter-spacing:1px;color:var(--primary-2);
+    background:var(--soft);display:inline-block;padding:.16rem .58rem;border-radius:6px;margin-bottom:.7rem;
+  }
+  .card p{font-size:.93rem;color:var(--ink-2);margin:0 0 .9rem;}
+  .card ul{margin:0 0 .9rem;padding-left:1.05rem;font-size:.9rem;color:var(--ink-2);}
+  .card ul li{margin-bottom:.28rem;}
+  .card-foot{
+    margin-top:auto;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+    padding-top:.85rem;border-top:1px dashed var(--line);
+  }
+  .link-btn{
+    border:1px solid var(--line);background:#fff;color:var(--primary);font-weight:700;font-size:.82rem;
+    padding:.38rem .78rem;border-radius:8px;cursor:pointer;transition:all .18s;
+  }
+  .link-btn:hover{background:var(--soft);border-color:var(--accent-2);}
+  .link-btn.liked{background:#FDECEC;border-color:#EEC0C0;color:#B23B3B;}
+  .link-btn.saved{background:#FFF4E2;border-color:#F3D5A8;color:#9A5F14;}
+  .link-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .count{font-variant-numeric:tabular-nums;}
+
+  /* ---------- Steps timeline ---------- */
+  .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;counter-reset:st;}
+  .step{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent-2);
+    border-radius:var(--radius);padding:1.2rem 1.3rem;counter-increment:st;
+    transition:box-shadow .22s,transform .22s,border-color .22s;
+  }
+  .step:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-left-color:var(--accent);}
+  .step h3::before{
+    content:counter(st,decimal-leading-zero);display:inline-block;margin-right:.6rem;
+    font-size:.8rem;font-weight:900;color:var(--accent);letter-spacing:1px;
+  }
+  .step p{font-size:.93rem;color:var(--ink-2);margin:0;}
+  .step code{
+    background:var(--soft);color:var(--primary);padding:.1rem .38rem;border-radius:5px;font-size:.86rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+
+  /* ---------- Hotspot list ---------- */
+  .hot-list{display:grid;gap:.7rem;}
+  .hot-item{
+    display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.1rem;transition:all .2s;position:relative;
+  }
+  .hot-item:hover{border-color:var(--accent-2);box-shadow:var(--shadow);transform:translateX(3px);}
+  .hot-item .date{flex:0 0 78px;font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.4;}
+  .hot-item .date b{display:block;font-size:1.1rem;color:var(--primary);}
+  .hot-item .body{flex:1;min-width:0;}
+  .hot-item h3{font-size:.98rem;margin:0 0 .25rem;}
+  .hot-item p{font-size:.88rem;color:var(--ink-2);margin:0;}
+  .hot-item .copy{
+    align-self:center;flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--primary-2);
+    font-size:.78rem;font-weight:700;padding:.35rem .7rem;border-radius:8px;cursor:pointer;transition:all .18s;
+  }
+  .hot-item .copy:hover{background:var(--soft);border-color:var(--accent-2);}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:.7rem;max-width:820px;}
+  details.qa{
+    background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  details.qa[open]{border-color:var(--accent-2);box-shadow:var(--shadow);}
+  details.qa summary{
+    cursor:pointer;padding:.95rem 1.15rem;font-weight:700;font-size:.98rem;color:var(--primary);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  details.qa summary::-webkit-details-marker{display:none;}
+  details.qa summary::after{
+    content:"+";font-size:1.2rem;color:var(--accent);font-weight:900;transition:transform .22s;
+    flex:0 0 auto;
+  }
+  details.qa[open] summary::after{content:"–";transform:rotate(180deg);}
+  details.qa .ans{padding:0 1.15rem 1.05rem;font-size:.93rem;color:var(--ink-2);}
+  details.qa .ans p:last-child{margin-bottom:0;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:linear-gradient(135deg,var(--primary) 0%,#17556F 100%);
+    color:#E6F2F8;border-radius:18px;padding:2.2rem 2rem;
+    display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+    box-shadow:var(--shadow-lg);
+  }
+  .cta-band h2{color:#fff;margin:0 0 .4rem;}
+  .cta-band p{margin:0;color:#BBD8E6;font-size:.95rem;max-width:44em;}
+  .cta-band .accent-text{color:#FFC978;font-weight:800;}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:#0A2436;color:#A9C6D6;padding:2.6rem 0 1.4rem;margin-top:0;}
+  footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+  footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;letter-spacing:.4px;}
+  footer.site p,footer.site li{font-size:.88rem;line-height:1.85;}
+  footer.site ul{list-style:none;margin:0;padding:0;}
+  footer.site a{color:#A9C6D6;transition:color .18s;}
+  footer.site a:hover{color:#FFC978;}
+  footer.site .brand-foot{font-weight:800;color:#fff;font-size:1.05rem;display:flex;align-items:center;gap:.55rem;margin-bottom:.6rem;}
+  footer.site .brand-foot .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#2B7CA6,#4FB3D9);display:grid;place-items:center;color:#06202F;font-weight:900;font-size:.85rem;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#7FA1B4;
+  }
+
+  /* ---------- Floating tools ---------- */
+  .fab{
+    position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:.55rem;
+  }
+  .fab button{
+    width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    color:var(--primary);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow);
+    transition:transform .18s,background .18s,color .18s;display:grid;place-items:center;
+  }
+  .fab button:hover{background:var(--primary);color:#fff;transform:translateY(-3px);}
+  #toTop{opacity:0;pointer-events:none;transition:opacity .25s;}
+  #toTop.show{opacity:1;pointer-events:auto;}
+
+  /* ---------- Toast & modal ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:#0F3D5C;color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+    font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+    transition:all .28s ease;z-index:90;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(7,28,41,.6);backdrop-filter:blur(3px);
+    display:grid;place-items:center;padding:1.2rem;z-index:95;opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .modal-mask.show{opacity:1;pointer-events:auto;}
+  .modal{
+    background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem 1.7rem;
+    box-shadow:var(--shadow-lg);transform:translateY(14px);transition:transform .25s;max-height:88vh;overflow:auto;
+  }
+  .modal-mask.show .modal{transform:translateY(0);}
+  .modal h3{margin:0 0 .6rem;color:var(--primary);font-size:1.1rem;}
+  .modal p{font-size:.92rem;color:var(--ink-2);}
+  .modal .field{margin:.8rem 0;}
+  .modal label{display:block;font-size:.84rem;font-weight:700;color:var(--ink-2);margin-bottom:.32rem;}
+  .modal input,.modal textarea,.modal select{
+    width:100%;padding:.62rem .8rem;border:1px solid var(--line);border-radius:9px;font-size:.92rem;
+    font-family:inherit;color:var(--ink);background:#FBFDFE;
+  }
+  .modal textarea{min-height:96px;resize:vertical;}
+  .modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--accent-2);outline:none;box-shadow:0 0 0 3px rgba(79,179,217,.2);}
+  .modal-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.1rem;flex-wrap:wrap;}
+  .btn-dark{background:var(--primary);color:#fff;}
+  .btn-dark:hover{background:var(--primary-2);transform:translateY(-1px);}
+  .btn-line{background:#fff;color:var(--ink-2);border:1px solid var(--line);}
+  .btn-line:hover{background:var(--soft);border-color:var(--accent-2);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero-in{grid-template-columns:1fr;padding:2.8rem 0 2.6rem;gap:1.8rem;}
+    .hero-figure{order:-1;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    footer.site .cols{grid-template-columns:1fr 1fr;}
+    .cta-band{padding:1.8rem 1.5rem;}
+  }
+  @media (max-width:768px){
+    html{scroll-padding-top:64px;}
+    nav.main{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);
+      padding:.7rem 4%;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.15rem;}
+    nav.main a{padding:.7rem .8rem;font-size:.95rem;}
+    .nav-toggle{display:block;}
+    .hdr-cta{display:none;}
+    .grid-3,.grid-2,.steps{grid-template-columns:1fr;}
+    .hot-item{flex-wrap:wrap;gap:.6rem;}
+    .hot-item .copy{width:100%;align-self:stretch;text-align:center;}
+    footer.site .cols{grid-template-columns:1fr;gap:1.5rem;}
+    section{padding:2.4rem 0;}
+    .stat{flex:1 1 44%;}
+    .fab{right:12px;bottom:12px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="yateyuan访问异常 首页">
+      <span class="mark" aria-hidden="true">Y</span>
+      <span>yateyuan访问异常<small>ACCESS DIAGNOSTICS</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" data-nav>问题概览</a></li>
+        <li><a href="#scenarios" data-nav>典型场景</a></li>
+        <li><a href="#steps" data-nav>排查步骤</a></li>
+        <li><a href="#log" data-nav>现场记录</a></li>
+        <li><a href="#faq" data-nav>常见疑问</a></li>
+      </ul>
+    </nav>
+    <button class="hdr-cta" id="openReport">提交现场记录</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>访问诊断专题 · 更新于 2026/12/24</span>
+        <h1>yateyuan访问异常：从解析到链路的<em>逐层排查</em></h1>
+        <p class="lead">当站点出现打不开、间歇性超时、证书告警或页面空白时，盲目刷新往往只会放大误判。我们把 yateyuan访问异常 拆解为解析、握手、传输、渲染四个层次，配合可复现的记录方法，让每一次排查都留下可追溯的证据。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#steps">查看排查步骤</a>
+          <a class="btn btn-ghost" href="#scenarios">按现象定位</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>4 层</b><span>诊断模型</span></div>
+          <div class="stat"><b>12 项</b><span>常见现象</span></div>
+          <div class="stat"><b>8 步</b><span>标准流程</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=70" alt="机房服务器指示灯与网络设备近景，对应 yateyuan访问异常 的网络链路排查场景" loading="eager" width="1000" height="750">
+        <figcaption>链路健康度监测：每一次 yateyuan访问异常 都应有时间、节点与返回码三要素。</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="overview" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">问题概览</span>
+        <h2>yateyuan访问异常 通常不是单一故障，而是四种现象的叠加</h2>
+        <p>用户描述的“打不开”彼此差异很大。先把现象归类，再决定测量手段，能省下大量反复沟通的时间。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tagline">解析层</span>
+          <h3>域名解析异常</h3>
+          <p>表现为部分网络能访问、部分网络完全无响应，或解析结果指向过期地址。缓存未过期是最常见的成因。</p>
+          <a href="#steps">定位解析步骤 →</a>
+        </article>
+        <article class="card">
+          <span class="tagline">握手层</span>
+          <h3>证书与安全策略冲突</h3>
+          <p>浏览器弹出不安全提示、接口请求被中断，多与证书链不完整或时间校验收不到位有关，容易被误记为访问异常。</p>
+          <a href="#scenarios">查看相关场景 →</a>
+        </article>
+        <article class="card">
+          <span class="tagline">传输层</span>
+          <h3>链路抖动与超时</h3>
+          <p>偶发丢包导致重试次数上升，页面加载一半停滞。此类 yateyuan访问异常 往往需要连续观测而非单次测试。</p>
+          <a href="#log">记录观测方法 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">典型场景</span>
+        <h2>按现象筛选，快速匹配 yateyuan访问异常 的处置方向</h2>
+        <p>输入关键词过滤下面的场景卡片，或点击标签缩小范围；结果数量会实时反馈。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="搜索现象、返回码或模块，例如 502、证书、超时" aria-label="搜索典型场景">
+        </div>
+        <div class="chips" role="group" aria-label="场景标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="解析" aria-pressed="false">解析</button>
+          <button class="chip" data-filter="握手" aria-pressed="false">握手</button>
+          <button class="chip" data-filter="链路" aria-pressed="false">链路</button>
+          <button class="chip" data-filter="应用" aria-pressed="false">应用</button>
+        </div>
+      </div>
+      <p class="filter-result" id="filterResult">当前显示 <b id="countNum">6</b> 个相关场景。</p>
+
+      <div class="grid grid-3" id="scenarioGrid">
+        <article class="card" data-cat="解析" data-keys="dns 解析 缓存 ttl 无响应">
+          <span class="tagline">解析 · DNS</span>
+          <h3>部分网络打不开，其他网络正常</h3>
+          <p>同一域名在不同网络出口得到不同结果，通常与本地递归缓存或节点记录不一致有关。建议先刷新本地缓存再复测，避免用单个网络的结论概括全局。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="24">点赞 <span class="count">24</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="握手" data-keys="证书 ssl tls 时间 告警">
+          <span class="tagline">握手 · TLS</span>
+          <h3>浏览器提示连接不安全</h3>
+          <p>证书链缺失中间证书、系统时间偏差过大、或协议版本被策略拦截，都会造成握手阶段中断，被用户直接记为“网站访问异常”。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="18">点赞 <span class="count">18</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="链路" data-keys="超时 丢包 抖动 rtt 502">
+          <span class="tagline">链路 · 网络</span>
+          <h3>偶发超时，页面加载到一半停顿</h3>
+          <p>跨出口链路抖动会拉高重试次数。单次请求成功不代表链路健康，需要连续采样并记录时间分布，才能区分偶发抖动与持续性劣化。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="31">点赞 <span class="count">31</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="应用" data-keys="空白页 白屏 脚本 资源 404">
+          <span class="tagline">应用 · 渲染</span>
+          <h3>页面白屏但接口返回正常</h3>
+          <p>静态资源路径变更或脚本报错会让页面卡在渲染前，此时网络层看起来“访问正常”。打开控制台观察资源加载顺序，是识别此类访问异常的关键。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="12">点赞 <span class="count">12</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="应用" data-keys="502 503 网关 后台 重试">
+          <span class="tagline">应用 · 网关</span>
+          <h3>返回 502 或 503 状态码</h3>
+          <p>网关无法从后端获得有效响应时会返回这类状态码。需要区分是后端进程退出、连接池耗尽，还是健康检查策略过于激进导致的误摘除。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="27">点赞 <span class="count">27</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="握手" data-keys="hsts 混合内容 跳转 重定向">
+          <span class="tagline">握手 · 策略</span>
+          <h3>无限跳转或混合内容告警</h3>
+          <p>重定向链路过长、协议降级与页面内混合资源，会让访问行为表现为反复刷新或部分元素不显示，容易与链路故障混淆。</p>
+          <div class="card-foot">
+            <button class="link-btn like" data-likes="15">点赞 <span class="count">15</span></button>
+            <button class="link-btn save">收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">排查步骤</span>
+        <h2>八步排查流程，把 yateyuan访问异常 收敛成可验证的结论</h2>
+        <p>每一步都只需一个明确的是非判断；跳过任何一步，都可能在后续环节重复返工。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>固定现象描述</h3>
+          <p>记录发生时间、网络环境、浏览器版本与完整返回信息。避免使用“偶尔打不开”这类无法复现的表述。</p>
+        </article>
+        <article class="step">
+          <h3>核对解析结果</h3>
+          <p>对比本地与公共递归的解析结果，确认是否存在指向差异；必要时等待 <code>TTL</code> 过期后再复测。</p>
+        </article>
+        <article class="step">
+          <h3>观察连接是否建立</h3>
+          <p>用实际连接测试确认目标端口可达，区分“连不上”与“连上了但没有响应”这两种完全不同的状态。</p>
+        </article>
+        <article class="step">
+          <h3>检查握手细节</h3>
+          <p>确认证书链完整、有效期正常、协议版本符合预期。握手失败会被浏览器统一呈现为不安全的访问异常。</p>
+        </article>
+        <article class="step">
+          <h3>记录状态码与耗时</h3>
+          <p>把首字节时间与总耗时分列，能快速判断瓶颈在链路、后端处理还是资源传输。</p>
+        </article>
+        <article class="step">
+          <h3>分离资源加载结果</h3>
+          <p>逐项查看静态资源是否全部返回成功，尤其是脚本与样式，它们决定了页面能否完成渲染。</p>
+        </article>
+        <article class="step">
+          <h3>连续采样而非单点</h3>
+          <p>对间歇性问题，按固定间隔连续观测十五分钟，观察丢包与超时的分布形态而非平均值。</p>
+        </article>
+        <article class="step">
+          <h3>形成结论并留档</h3>
+          <p>把时间线、观测数据与最终判断写在同一份记录中，便于后续复盘与同类问题检索。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="log">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">现场记录</span>
+        <h2>近期 yateyuan访问异常 样例记录与处置要点</h2>
+        <p>以下记录均以现象、定位、处置三段呈现，可直接复用为记录模板。点击“复制”可获取该条摘要文本。</p>
+      </div>
+      <div class="hot-list">
+        <article class="hot-item">
+          <div class="date"><b>12-18</b>09:20</div>
+          <div class="body">
+            <h3>某接入区域间歇无响应，重试后恢复</h3>
+            <p>连续观测显示该时段丢包集中在单一出口。处置方式为临时切换备用链路，并在记录中标注出口编号与时间窗口。</p>
+          </div>
+          <button class="copy" data-copy="12-18 09:20 某接入区域间歇无响应，丢包集中于单一出口，已切换备用链路并留档。">复制</button>
+        </article>
+        <article class="hot-item">
+          <div class="date"><b>12-15</b>14:05</div>
+          <div class="body">
+            <h3>证书链缺失导致握手中断</h3>
+            <p>终端系统时间正常但证书链不完整，部分客户端直接拒绝连接。补齐中间证书后，握手阶段的访问异常全部消失。</p>
+          </div>
+          <button class="copy" data-copy="12-15 14:05 证书链不完整导致握手中断，补齐中间证书后 yateyuan访问异常 消除。">复制</button>
+        </article>
+        <article class="hot-item">
+          <div class="date"><b>12-11</b>20:40</div>
+          <div class="body">
+            <h3>页面资源路径变更引起白屏</h3>
+            <p>接口返回正常而页面始终空白，定位为脚本资源返回失败。回滚路径配置并补充资源版本号后恢复渲染。</p>
+          </div>
+          <button class="copy" data-copy="12-11 20:40 资源路径变更引起白屏，回滚配置并补充资源版本号后恢复。">复制</button>
+        </article>
+        <article class="hot-item">
+          <div class="date"><b>12-06</b>11:12</div>
+          <div class="body">
+            <h3>解析缓存未过期造成指向差异</h3>
+            <p>变更记录生效后仍有部分网络指向旧地址。等待缓存过期并提示用户刷新本地缓存，差异随之收敛。</p>
+          </div>
+          <button class="copy" data-copy="12-06 11:12 解析缓存未过期造成指向差异，等待过期并刷新本地缓存后收敛。">复制</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">常见疑问</span>
+        <h2>关于 yateyuan访问异常 的高频问题</h2>
+        <p>点击问题展开答案，页面结构已按无障碍要求标注。</p>
+      </div>
+      <div class="faq">
+        <details class="qa" open>
+          <summary>为什么同一时间不同人遇到的情况不一样？</summary>
+          <div class="ans">
+            <p>访问路径从本地网络到目标服务要经过多处节点，任一节点缓存不一致、出口策略不同，都会让现象出现差异。因此排查时必须以“网络环境 + 时间 + 返回信息”三要素记录，而不是只记录结论。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>刷新页面能解决，是否说明问题已经消失？</summary>
+          <div class="ans">
+            <p>刷新解决的是当下这一次访问，不代表 yateyuan访问异常 的根因被处理。间歇性故障往往在刷新后被掩盖，建议继续按固定间隔观测一段时间，确认是否复现。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>状态码显示正常但页面内容缺失，算不算访问异常？</summary>
+          <div class="ans">
+            <p>属于应用层异常。此时网络与握手环节是通的，问题集中在资源加载与渲染。应逐项检查静态资源返回结果，而不是反复重启链路。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>如何判断是缓存问题还是配置问题？</summary>
+          <div class="ans">
+            <p>缓存问题通常表现为新旧结果并存且随时间自愈；配置问题则表现稳定、可复现。若在不同网络环境下结论一致，更应优先排查配置。</p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary>记录需要保留哪些信息才够用？</summary>
+          <div class="ans">
+            <p>建议保留时间、网络环境、完整返回信息、连续采样数据与最终处置。信息足够时，同类问题再次出现可以直接比对，无需从零开始。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>把一次 yateyuan访问异常 变成可复用的经验</h2>
+          <p>提交你的现场记录，我们会按统一结构整理：时间线、观测数据、判断依据与处置建议。清晰的记录本身就是最高的排障效率。</p>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="openReport2">提交现场记录</button>
+          <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand-foot"><span class="mark" aria-hidden="true">Y</span>yateyuan访问异常</div>
+        <p>聚焦 yateyuan访问异常 的解析、握手、链路与应用层诊断方法，提供可复现的记录模板与场景对照，帮助团队把偶发故障收敛为明确结论。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#overview">问题概览</a></li>
+          <li><a href="#scenarios">典型场景</a></li>
+          <li><a href="#steps">排查步骤</a></li>
+          <li><a href="#log">现场记录</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关信息</h4>
+        <ul>
+          <li>解析层排查与缓存策略</li>
+          <li>证书链与握手校验要点</li>
+          <li>链路采样与丢包观测</li>
+          <li>资源加载与渲染诊断</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 yateyuan访问异常 诊断专题</span>
+      <span>内容更新日期：2026/12/24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab" aria-label="快捷工具">
+  <button id="shareBtn" title="分享本页" aria-label="分享本页">↗</button>
+  <button id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="reportMask" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h3 id="reportTitle">提交 yateyuan访问异常 现场记录</h3>
+    <p>填写关键信息即可，我们会按统一结构整理你的记录。</p>
+    <form id="reportForm" novalidate>
+      <div class="field">
+        <label for="rTime">发生时间</label>
+        <input type="text" id="rTime" name="time" placeholder="例如 2026/12/24 10:30" required>
+      </div>
+      <div class="field">
+        <label for="rType">现象类型</label>
+        <select id="rType" name="type">
+          <option>解析结果异常</option>
+          <option>握手或证书告警</option>
+          <option>链路超时或丢包</option>
+          <option>页面白屏或资源失败</option>
+          <option>返回状态码异常</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rDesc">现象描述</label>
+        <textarea id="rDesc" name="desc" placeholder="请描述网络环境、复现步骤与看到的返回信息" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-line" id="cancelReport">取消</button>
+        <button type="submit" class="btn btn-dark">提交记录</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.yateyuan-access.example/#website",
+      "name":"yateyuan访问异常",
+      "url":"https://www.yateyuan-access.example/",
+      "description":"yateyuan访问异常处理专题：从域名解析、证书校验到网络链路逐步排查，提供诊断工具建议、现场记录方法与常见误判解析。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.yateyuan-access.example/#org"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.yateyuan-access.example/#org",
+      "name":"yateyuan访问异常 诊断专题",
+      "url":"https://www.yateyuan-access.example/",
+      "description":"专注访问异常的分层诊断方法研究与记录规范整理。"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.yateyuan-access.example/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"为什么同一时间不同人遇到的情况不一样？","acceptedAnswer":{"@type":"Answer","text":"访问路径经过多处节点，任一节点缓存不一致或出口策略不同都会造成现象差异，因此需记录网络环境、时间与返回信息三要素。"}},
+        {"@type":"Question","name":"刷新页面能解决，是否说明问题已经消失？","acceptedAnswer":{"@type":"Answer","text":"刷新只解决当次访问，间歇性故障会被掩盖，建议按固定间隔继续观测一段时间确认是否复现。"}},
+        {"@type":"Question","name":"状态码显示正常但页面内容缺失，算不算访问异常？","acceptedAnswer":{"@type":"Answer","text":"属于应用层异常，问题集中在资源加载与渲染，应逐项检查静态资源返回结果。"}},
+        {"@type":"Question","name":"如何判断是缓存问题还是配置问题？","acceptedAnswer":{"@type":"Answer","text":"缓存问题表现为新旧结果并存并随时间自愈；配置问题稳定可复现，多网络环境结论一致时优先排查配置。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- Nav highlight on scroll ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var pos = window.scrollY + 120, current = null;
+    sections.forEach(function(s){ if(s.offsetTop <= pos) current = s.id; });
+    navLinks.forEach(function(a){
+      a.setAttribute('aria-current', a.getAttribute('href') === '#' + current ? 'true' : 'false');
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* ---------- Search + tag filter ---------- */
+  var input = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#scenarioGrid .card'));
+  var countNum = document.getElementById('countNum');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat') || '';
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keys') || '')).toLowerCase();
+      var matchCat = activeCat === 'all' || cat.indexOf(activeCat) > -1;
+      var matchText = q === '' || text.indexOf(q) > -1;
+      var ok = matchCat && matchText;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    countNum.textContent = shown;
+    var wrap = document.getElementById('filterResult');
+    wrap.innerHTML = '当前显示 <b id="countNum">' + shown + '</b> 个相关场景。';
+    if(shown === 0){
+      wrap.innerHTML = '未找到匹配的 yateyuan访问异常 场景，请更换关键词或点击“全部”重置筛选。';
+    }
+  }
+  input.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* ---------- Like & save ---------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.link-btn.like');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('.count');
+      var base = parseInt(likeBtn.getAttribute('data-likes'), 10) || 0;
+      var liked = likeBtn.classList.toggle('liked');
+      countEl.textContent = liked ? base + 1 : base;
+      toast(liked ? '已点赞，感谢你的支持' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.link-btn.save');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '已收藏' : '收藏';
+      toast(saved ? '已收藏该场景，方便稍后查看' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy');
+    if(copyBtn){
+      var text = copyBtn.getAttribute('data-copy') || '';
+      copyText(text, function(){ toast('记录摘要已复制'); copyBtn.textContent = '已复制'; setTimeout(function(){ copyBtn.textContent = '复制'; }, 1800); });
+    }
+  });
+
+  function copyText(text, cb){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(cb).catch(function(){ legacyCopy(text, cb); });
+    } else {
+      legacyCopy(text, cb);
+    }
+  }
+  function legacyCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(err){}
+    document.body.removeChild(ta);
+    cb && cb();
+  }
+
+  /* ---------- Copy link & share ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    copyText(window.location.href, function(){ toast('本页链接已复制到剪贴板'); });
+  });
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var shareData = {title:'yateyuan访问异常 诊断专题', text:'yateyuan访问异常 的分层排查方法与现场记录模板', url:window.location.href};
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){ toast('分享已取消，可复制链接手动分享'); });
+    } else {
+      copyText(window.location.href, function(){ toast('分享提示：链接已复制，可粘贴给同事'); });
+    }
+  });
+
+  /* ---------- Report modal ---------- */
+  var mask = document.getElementById('reportMask');
+  var form = document.getElementById('reportForm');
+  function openModal(){
+    mask.classList.add('show');
+    setTimeout(function(){ document.getElementById('rTime').focus(); }, 120);
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('openReport').addEventListener('click', openModal);
+  document.getElementById('openReport2').addEventListener('click', openModal);
+  document.getElementById('cancelReport').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && mask.classList.contains('show')) closeModal(); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var time = document.getElementById('rTime').value.trim();
+    var desc = document.getElementById('rDesc').value.trim();
+    if(!time || !desc){
+      toast('请填写发生时间与现象描述');
+      return;
+    }
+    closeModal();
+    form.reset();
+    toast('现场记录已提交，感谢你的补充');
+  });
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
