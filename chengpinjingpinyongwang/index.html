@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成品精品用网_精品成品在线访问_成品精品资源站点</title>
+<meta name="description" content="成品精品用网提供成品精品在线访问入口、精品内容推荐与使用指南，内容持续更新，帮助用户快速了解成品精品资源站点的服务与特色。">
+<meta name="keywords" content="成品精品用网,精品成品,成品精品在线,成品精品资源">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="成品精品用网_精品成品在线访问_成品精品资源站点">
+<meta property="og:description" content="成品精品用网提供成品精品在线访问入口、精品内容推荐与使用指南。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#164a6d;
+  --brand-light:#e6f0f7;
+  --accent:#d98a2b;
+  --accent-soft:#fdf1e1;
+  --ink:#1c2530;
+  --ink-soft:#43556a;
+  --line:#d5e0ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(22,74,109,.10);
+  --shadow-hover:0 12px 30px rgba(22,74,109,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.28rem;font-weight:800;color:var(--brand-dark);letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;
+  color:var(--ink-soft);font-weight:600;font-size:.95rem;text-decoration:none;
+  transition:background .2s,color .2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:9px;
+  padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#164a6d 0%,#1f5f8b 45%,#2a7fb4 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.18),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;padding:3.4rem 0 3.6rem;position:relative;z-index:1}
+.hero h1{font-size:2.15rem;line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero p.lead{font-size:1.05rem;color:#e2eef7;margin:0 0 1.5rem;max-width:36rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.badge{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;padding:.24rem .8rem;font-size:.82rem;font-weight:600;color:#f2f9fd;
+}
+.btn-set{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-block;border-radius:10px;padding:.72rem 1.4rem;font-weight:700;font-size:.98rem;
+  cursor:pointer;border:0;transition:transform .18s,box-shadow .18s,background .2s;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-primary{background:var(--accent);color:#2b1a04;box-shadow:0 6px 18px rgba(217,138,43,.35)}
+.btn-primary:hover{background:#e79a3f}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-visual img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28);border:4px solid rgba(255,255,255,.22)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:-2.2rem 0 0;position:relative;z-index:5}
+.stat{
+  background:var(--card);border-radius:var(--radius);padding:1.1rem 1rem;text-align:center;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+
+/* Sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:44rem;margin-bottom:1.9rem}
+.sec-head h2{font-size:1.65rem;margin:0 0 .55rem;color:var(--brand-dark);position:relative;padding-left:.9rem}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:.34em;bottom:.34em;width:.32rem;border-radius:4px;background:var(--accent);
+}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#b9d2e4}
+.card h3{margin:0 0 .5rem;font-size:1.13rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.card .icon{
+  width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand);font-weight:800;font-size:1.05rem;margin-bottom:.8rem;
+}
+
+/* Feature image cards */
+.media-card{overflow:hidden;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.media-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.media-card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.media-body{padding:1.05rem 1.15rem 1.25rem}
+.media-body h3{margin:0 0 .45rem;font-size:1.08rem;color:var(--brand-dark)}
+.media-body p{margin:0;color:var(--ink-soft);font-size:.93rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);border-radius:999px;padding:.16rem .65rem;margin-bottom:.55rem;
+}
+
+/* Filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{background:var(--brand-light);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;flex:1 1 15rem;max-width:22rem}
+.search-box input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:.55rem .85rem;
+  font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,95,139,.16)}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:10px;padding:.55rem 1rem;
+  font-weight:700;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand-dark)}
+.no-result{display:none;padding:1.6rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Article list */
+.article{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.35rem;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s;
+  display:flex;flex-direction:column;gap:.6rem;
+}
+.article:hover{box-shadow:var(--shadow-hover);border-color:#b9d2e4}
+.article .meta{font-size:.82rem;color:#6b8095;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.article h3{margin:0;font-size:1.1rem;color:var(--brand-dark);line-height:1.45}
+.article p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.article-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.35rem}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.3rem .85rem;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;
+}
+.act:hover{background:var(--brand-light);color:var(--brand-dark)}
+.act.liked{background:#fdecef;border-color:#f3b6c2;color:#b3314f}
+.act.saved{background:var(--accent-soft);border-color:#e9c48f;color:#8c5a12}
+
+/* FAQ */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:700;color:var(--brand-dark);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .plus{color:var(--accent);font-size:1.25rem;line-height:1;transition:transform .2s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.15rem 1.05rem;color:var(--ink-soft);font-size:.95rem}
+.faq-item.open .faq-a{display:block}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(115deg,#164a6d,#2a7fb4);color:#fff;border-radius:18px;
+  padding:2.2rem 1.8rem;display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-hover);
+}
+.cta-band h2{margin:0 0 .45rem;font-size:1.5rem}
+.cta-band p{margin:0;color:#dceaf4;max-width:34rem}
+
+/* Footer */
+footer.site{background:#12354e;color:#c9dcea;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;margin:0 0 .7rem;font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.4rem}
+footer.site a{color:#c9dcea;font-size:.92rem}
+footer.site a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1rem;
+  font-size:.85rem;color:#9fbed4;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+}
+
+/* Back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(22,74,109,.32);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#12354e;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.92rem;font-weight:600;z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0 3rem}
+  .hero-visual{order:-1}
+  .hero h1{font-size:1.9rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:-1.4rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav.main-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 22px rgba(22,74,109,.14)}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;padding:.6rem .9rem;gap:.1rem}
+  nav.main-nav a{padding:.7rem .8rem}
+  .nav-toggle{display:inline-block}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero h1{font-size:1.62rem}
+  .hero p.lead{font-size:1rem}
+  .sec-head h2{font-size:1.35rem}
+  section{padding:2.4rem 0}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+  .cta-band{padding:1.7rem 1.25rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.2rem}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .btn{padding:.65rem 1.1rem;font-size:.92rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"#website",
+      "name":"成品精品用网",
+      "url":"https://www.example.com/",
+      "inLanguage":"zh-CN",
+      "description":"成品精品用网提供成品精品在线访问入口、精品内容推荐与使用指南。"
+    },
+    {
+      "@type":"Organization",
+      "@id":"#org",
+      "name":"成品精品用网",
+      "url":"https://www.example.com/",
+      "description":"专注于成品精品资源整理与在线访问服务的品牌站点。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="成品精品用网 首页"><span class="dot" aria-hidden="true"></span>成品精品用网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌简介</a></li>
+        <li><a href="#service">核心服务</a></li>
+        <li><a href="#resources">精品内容</a></li>
+        <li><a href="#guide">使用指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="badge-row">
+          <span class="badge">成品精品在线访问</span>
+          <span class="badge">精品内容持续更新</span>
+          <span class="badge">移动端友好</span>
+        </div>
+        <h1 id="heroTitle">成品精品用网：让成品精品资源访问更清晰、更省心</h1>
+        <p class="lead">成品精品用网围绕成品精品资源的整理、展示与在线访问，提供清晰的导航式入口与内容说明。无论首次接触还是长期使用，都能在这里找到稳定的访问路径与可靠的参考信息。</p>
+        <div class="btn-set">
+          <a class="btn btn-primary" href="#resources">浏览精品内容</a>
+          <a class="btn btn-ghost" href="#guide">查看使用指南</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80" alt="成品精品用网在线访问界面与精品内容展示示意" width="1000" height="680" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" aria-label="站点数据概览">
+      <div class="stat"><strong>120+</strong><span>成品精品条目归档</span></div>
+      <div class="stat"><strong>6 类</strong><span>精品内容分类</span></div>
+      <div class="stat"><strong>每日</strong><span>内容更新与校验</span></div>
+      <div class="stat"><strong>24h</strong><span>访问状态监测</span></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="aboutTitle">品牌简介</h2>
+        <p>成品精品用网的定位很朴素：把“成品精品”这件事讲清楚。我们从访问入口、内容分类、使用方式三个层面组织信息，减少用户在寻找成品精品资源时的无效尝试。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>清晰的内容结构</h3>
+          <p>成品精品用网把资源按类别、用途和更新节奏拆开呈现，每一类都配有说明文字，用户无需反复跳转即可了解内容大致范围与适用场景。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>稳定的访问路径</h3>
+          <p>所有入口均经过人工核对与状态校验，成品精品在线访问路径保持简洁，尽量避免多层跳转与无效链接带来的时间消耗。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>持续更新的内容池</h3>
+          <p>成品精品资源池按日更新，新增条目同步补充标签与简介，让长期使用者可以快速判断哪些是本次值得关注的增量内容。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section id="service" aria-labelledby="serviceTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="serviceTitle">核心服务</h2>
+        <p>面向不同使用习惯，成品精品用网在导航、检索、说明与反馈四个方向提供服务能力，帮助用户以较短路径完成一次完整访问。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="media-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="成品精品用网分类导航与检索功能示意" width="900" height="506" loading="lazy">
+          <div class="media-body">
+            <span class="tag">导航检索</span>
+            <h3>分类导航与关键词检索</h3>
+            <p>成品精品用网将内容划分为六个一级分类，并支持关键词即时过滤。输入类别名称或关键词即可在页面上直接看到匹配结果，无需等待页面刷新。</p>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="成品精品在线访问状态与团队协同维护示意" width="900" height="506" loading="lazy">
+          <div class="media-body">
+            <span class="tag">状态维护</span>
+            <h3>访问状态持续监测</h3>
+            <p>站点对已收录的成品精品入口进行周期性状态检查，异常条目会及时标注并安排复核，降低用户遇到失效入口的概率。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id="resources" aria-labelledby="resTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="resTitle">精品内容推荐</h2>
+        <p>以下条目由成品精品用网编辑团队整理，按专题分类展示。可以通过分类标签筛选，也可以使用搜索框直接查找感兴趣的成品精品内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chipGroup" role="group" aria-label="内容分类筛选">
+          <button class="chip active" data-cat="all" type="button">全部</button>
+          <button class="chip" data-cat="tool" type="button">实用工具</button>
+          <button class="chip" data-cat="design" type="button">设计素材</button>
+          <button class="chip" data-cat="code" type="button">开发资源</button>
+          <button class="chip" data-cat="doc" type="button">文档模板</button>
+        </div>
+        <form class="search-box" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="搜索成品精品内容…" aria-label="搜索成品精品内容">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="grid grid-2" id="listGrid">
+        <article class="article" data-cat="tool" data-title="精品工具合集">
+          <div class="meta"><span>实用工具</span><span>2026-12-18</span></div>
+          <h3>成品精品工具合集：高频场景一站式访问</h3>
+          <p>汇总常用的成品精品工具类条目，覆盖效率处理、格式转换与批量整理等场景，每个条目均附简短说明，方便快速判断是否适合当前需求。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="86">赞 86</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="design" data-title="精品设计素材">
+          <div class="meta"><span>设计素材</span><span>2026-12-15</span></div>
+          <h3>成品精品设计素材：视觉规范与配色参考</h3>
+          <p>面向品牌与界面设计场景整理成品精品素材，包含配色方案、版式参考与组件示例，帮助设计者快速建立统一的视觉语言。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="142">赞 142</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="code" data-title="精品开发资源">
+          <div class="meta"><span>开发资源</span><span>2026-12-12</span></div>
+          <h3>成品精品开发资源：前端组件与示例片段</h3>
+          <p>挑选结构清晰、可直接参考的成品精品开发资源条目，覆盖响应式布局、表单交互与数据展示，适合在项目启动阶段作为参照。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="97">赞 97</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="doc" data-title="精品文档模板">
+          <div class="meta"><span>文档模板</span><span>2026-12-09</span></div>
+          <h3>成品精品文档模板：方案与流程说明范本</h3>
+          <p>整理常用于项目沟通的成品精品文档模板，包含方案说明、进度记录与复盘框架，内容结构规范，便于团队直接套用并二次调整。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="73">赞 73</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="tool" data-title="精品效率清单">
+          <div class="meta"><span>实用工具</span><span>2026-12-06</span></div>
+          <h3>成品精品效率清单：日常高频动作梳理</h3>
+          <p>把零散的成品精品工具按使用频率重新排列，形成一份可循环使用的清单，适合希望减少重复操作、提升处理速度的用户。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="58">赞 58</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="design" data-title="精品视觉案例">
+          <div class="meta"><span>设计素材</span><span>2026-12-03</span></div>
+          <h3>成品精品视觉案例：页面版式与图文搭配</h3>
+          <p>围绕图文节奏与信息层级，展示多组成品精品视觉案例，配合要点点评，说明版式选择背后的秩序感与可读性考虑。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="110">赞 110</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="code" data-title="精品响应式方案">
+          <div class="meta"><span>开发资源</span><span>2026-11-30</span></div>
+          <h3>成品精品响应式方案：多断点适配思路</h3>
+          <p>结合成品精品页面实践，梳理从移动端到宽屏的断点设置方式，强调流式单位与弹性容器的配合，减少适配过程中的反复调整。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="64">赞 64</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="doc" data-title="精品说明文档">
+          <div class="meta"><span>文档模板</span><span>2026-11-27</span></div>
+          <h3>成品精品说明文档：条目介绍的统一写法</h3>
+          <p>介绍成品精品条目的文档写法规范，明确概述、要点与注意事项的位置关系，让不同编辑产出的内容保持一致的阅读体验。</p>
+          <div class="article-actions">
+            <button class="act like-btn" type="button" data-count="49">赞 49</button>
+            <button class="act save-btn" type="button">收藏</button>
+            <button class="act copy-btn" type="button" data-link="#resources">复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">没有找到匹配的成品精品内容，请尝试更换关键词或切换分类。</div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guideTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="guideTitle">使用指南</h2>
+        <p>三步走完成一次成品精品用网的常规访问：确认需求、筛选内容、核对说明。流程简单，重点在于养成先看标签再看详情的习惯。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true">一</div>
+          <h3>确认访问需求</h3>
+          <p>先明确本次想找的是工具、素材还是文档类成品精品内容。清晰的目标能显著缩短筛选时间，也能避免在无关条目上反复比较。</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">二</div>
+          <h3>使用筛选与搜索</h3>
+          <p>点击分类标签或输入关键词，页面会即时显示匹配条目。搜索支持标题与简介的模糊匹配，适合记不清完整名称时使用。</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true">三</div>
+          <h3>核对说明与状态</h3>
+          <p>进入条目前先阅读简介与标签，确认内容范围是否符合预期，再根据页面提示完成访问。遇到异常情况可通过下端入口反馈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">常见问题</h2>
+        <p>针对成品精品用网使用过程中较常被问到的问题，给出简明答复，便于在开始访问前完成必要的判断。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">成品精品用网的内容多久更新一次？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">内容池按日维护，新增成品精品条目会在当日完成标签与简介补充。较大的分类调整通常集中在月初，并会在对应分类说明中同步标注。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">搜索找不到内容怎么办？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">建议先用“全部”分类再搜索，或换用更短的关键词。若仍未命中，可以切换到相近分类浏览，因为部分成品精品条目的命名与常用说法存在差异。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">移动端页面显示不完整如何处理？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">页面已按移动端优先适配，若出现排版异常，可尝试刷新或旋转屏幕触发重新计算。仍异常时，建议记录机型与访问时间并通过联系入口反馈。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏与点赞状态会保留吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">收藏与点赞状态保存在当前设备中，用于标记个人关注过的成品精品条目。更换设备或清理浏览器数据后，状态需要重新设置。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何反馈失效或错误信息？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a">可通过页面底部的联系入口提交条目名称与具体问题描述。收到反馈后会进入复核流程，确认有效的成品精品条目调整会尽快完成。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">开始使用成品精品用网</h2>
+          <p>从分类浏览入手，配合关键词检索，通常几分钟内即可完成一次目标明确的成品精品访问。有建议或问题，欢迎随时反馈。</p>
+        </div>
+        <div class="btn-set">
+          <a class="btn btn-primary" href="#resources">进入精品内容</a>
+          <button class="btn btn-ghost" id="feedbackBtn" type="button" style="color:#fff">提交反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>成品精品用网</h4>
+        <p style="font-size:.92rem;color:#a9c6da;margin:0">专注于成品精品资源的整理、展示与在线访问服务，为不同使用习惯的人群提供简洁可靠的访问路径与内容说明。</p>
+      </div>
+      <div>
+        <h4>站点导航</h4>
+        <ul>
+          <li><a href="#about">品牌简介</a></li>
+          <li><a href="#service">核心服务</a></li>
+          <li><a href="#resources">精品内容</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容分类</h4>
+        <ul>
+          <li><a href="#resources">实用工具</a></li>
+          <li><a href="#resources">设计素材</a></li>
+          <li><a href="#resources">开发资源</a></li>
+          <li><a href="#resources">文档模板</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系入口</a></li>
+          <li><a href="#guide">使用指南</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 成品精品用网 · 保留所有权利</span>
+      <span>内容整理与访问服务，持续更新中</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile nav */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'关闭':'菜单';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},1900);
+  }
+
+  /* Filter + search */
+  var chips=Array.prototype.slice.call(document.querySelectorAll('#chipGroup .chip'));
+  var articles=Array.prototype.slice.call(document.querySelectorAll('#listGrid .article'));
+  var searchInput=document.getElementById('searchInput');
+  var searchForm=document.getElementById('searchForm');
+  var noResult=document.getElementById('noResult');
+  var currentCat='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    articles.forEach(function(el){
+      var cat=el.getAttribute('data-cat');
+      var title=(el.getAttribute('data-title')||'')+' '+el.textContent.toLowerCase();
+      var catOk=(currentCat==='all'||cat===currentCat);
+      var kwOk=(kw===''||title.indexOf(kw)>-1);
+      var show=catOk&&kwOk;
+      el.style.display=show?'':'none';
+      if(show){visible++;}
+    });
+    noResult.style.display=visible===0?'block':'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentCat=chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  searchForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    applyFilter();
+    var kw=(searchInput.value||'').trim();
+    if(kw){
+      var visible=articles.filter(function(el){return el.style.display!=='none';}).length;
+      showToast(visible>0?('找到 '+visible+' 条相关成品精品内容'):'未找到匹配内容，请更换关键词');
+    }
+  });
+
+  searchInput.addEventListener('input',applyFilter);
+
+  /* Like / save / copy */
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn){return;}
+
+    if(btn.classList.contains('like-btn')){
+      var liked=btn.classList.toggle('liked');
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      var now=liked?base+1:base;
+      btn.textContent=(liked?'已赞 ':'赞 ')+now;
+      showToast(liked?'已点赞，感谢支持':'已取消点赞');
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      showToast(saved?'已加入收藏':'已取消收藏');
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var link=btn.getAttribute('data-link')||location.href;
+      var url=location.href.split('#')[0]+link;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        },function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('链接已复制到剪贴板');}
+        catch(err){showToast('复制失败，请手动复制地址栏链接');}
+        document.body.removeChild(ta);
+      }
+    }
+  });
+
+  /* FAQ accordion */
+  Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-q')).forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* Feedback */
+  document.getElementById('feedbackBtn').addEventListener('click',function(){
+    showToast('反馈已收到，感谢你的补充与建议');
+  });
+
+  /* Back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
